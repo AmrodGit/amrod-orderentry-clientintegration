@@ -19,7 +19,7 @@ var logger = loggerFactory.CreateLogger("Amrod.SDK.Consumer");
 
 try
 {
-    await RunAsync(configuration, loggerFactory, logger);
+    await RunAsync(configuration, loggerFactory, logger).ConfigureAwait(false);
 }
 catch (AmrodAuthenticationException ex)
 {
@@ -71,9 +71,9 @@ static async Task RunAsync(IConfiguration configuration, ILoggerFactory loggerFa
             LoggerFactory = loggerFactory
         });
 
-    var token = await authProvider.GetAccessTokenAsync();
+    var token = await authProvider.GetAccessTokenAsync().ConfigureAwait(false);
 
-    if (string.IsNullOrEmpty(token))
+    if (string.IsNullOrWhiteSpace(token))
     {
         throw new AmrodAuthenticationException("No token received from the OAuth provider.");
     }
@@ -82,7 +82,7 @@ static async Task RunAsync(IConfiguration configuration, ILoggerFactory loggerFa
 
     Console.WriteLine("Loading viewer...");
 
-    var viewer = await sdk.Viewer.GetViewerAsync();
+    var viewer = await sdk.Viewer.GetViewerAsync().ConfigureAwait(false);
 
     Console.WriteLine($"Identity     : {viewer.Identity}");
     Console.WriteLine($"Identity Type: {viewer.IdentityType}");
@@ -153,9 +153,9 @@ static async Task RunAsync(IConfiguration configuration, ILoggerFactory loggerFa
     var salesOrder =
         await sdkWithImpersonation
             .SalesOrders
-            .GetByNumberAsync("SO06273610");
+            .GetByNumberAsync("SO06273610").ConfigureAwait(false);
 
-    if (salesOrder == null)
+    if (salesOrder is null)
     {
         Console.WriteLine("Sales order not found");
 
@@ -203,7 +203,7 @@ static async Task RunAsync(IConfiguration configuration, ILoggerFactory loggerFa
                         ]
                     }
                 ]
-            });
+            }).ConfigureAwait(false);
 
         foreach (var error in orderResponse.Errors)
         {
