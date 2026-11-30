@@ -1,5 +1,11 @@
 # Release Notes
 
+## Unreleased
+
+### Documentation Additions
+
+- Added [Production Authentication](docs/authentication-production.md), documenting the production CIAM token endpoint format, single client-secret value, and resource `/.default` scope. The actual production endpoint is intentionally not published.
+
 ## Version [1.0.0] - March 6, 2026
 
 ### Overview
