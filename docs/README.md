@@ -105,6 +105,7 @@ Real-time monitoring and reporting dashboards.
 4. **Check Bruno Samples** - `/samples/bruno/` contains ready-to-use API request examples
 5. **Handle Errors** - See [Error Handling](./error-handling.md) for troubleshooting
 6. **Authentication** - Review [Authentication](./authentication.md) for API access
+   - For production credential differences, see [Production Authentication](./authentication-production.md)
 
 ## 💻 API Testing with Bruno
 
@@ -157,6 +158,7 @@ The `/samples/bruno/` folder contains organized request collections for all API 
 
 - **Error Codes & Troubleshooting**: See [Error Handling](./error-handling.md)
 - **API Access Issues**: Review [Authentication](./authentication.md)
+- **Production Authentication**: See [Production Authentication](./authentication-production.md) for production-specific token configuration
 - **General Support**: Check [Support](./support.md) for contact information
 - **API Examples**: Explore `/samples/bruno/` for ready-to-use requests
 - **GraphQL Schema**: Check the live schema at your environment's GraphQL endpoint
